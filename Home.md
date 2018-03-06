@@ -22,10 +22,12 @@
      Webpack 4发布了对模块系统的巨大改进，并为模块拆分提供了一种新的优化技术，在改进过程中研发出了一个被称为SplitChunksPlugin的
      插件。SplitChunksPlugin能够自动识别并且拆分公有模块，此外还有一个更强大特性，例如高效的处理异步模块，复杂公共模块的提取。
 
-  > By default, shared chunks will be automatically generated for you out of the box in Webpack 4. And it is configurable via _optimize.splitChunks_. The _optimization.runtimeChunk_: true option adds an additional chunk to each entry point containing only the runtime
+   > By default, shared chunks will be automatically generated for you out of the box in Webpack 4. And it is 
+   configurable via _optimize.splitChunks_. The _optimization.runtimeChunk_: true option adds an additional 
+   chunk to each entry point containing only the runtime
 
-    默认情况下，公共模块将会被自动生成在webpack4中，通过optimize.splitChunks方法配置， optimization.runtimeChunk：true
-    选项为每个仅包含运行时的入口点添加一个附加块。
+     默认情况下，公共模块将会被自动生成在webpack4中，通过optimize.splitChunks方法配置， optimization.runtimeChunk：true
+     选项为每个仅包含运行时的入口点添加一个附加块。
 
 3. > WebAssembly Support Out of the Box
   
@@ -68,6 +70,46 @@
 
 7. cli工具转移到了webpack-cli独立模块，使用时候需要安装 webpack-cli模块
 
+## 2.x升级到4.x方法和问题
+
+1、安装最新的webpack和webpack-cli插件 sudo yarn add webpack &&  yarn add webpack-cli
+2、修改启动命令在启动命令后添加  --mode development | production
+
+修改完成后直接启动开发模式发现报错
+
+**q1、** `Error: Cannot find module 'webpack/bin/config-yargs'
+    at Function.Module._resolveFilename (module.js:555:15)
+    at Function.Module._load (module.js:482:25)
+    at Module.require (module.js:604:17)
+    at require (internal/module.js:11:18)
+    at Object.<anonymous> (/Users/zhongning/learn/adcustomer5/node_modules/webpack-dev-server/bin/webpack-dev-server.js:54:1)
+    at Module._compile (module.js:660:30)
+    at Object.Module._extensions..js (module.js:671:10)
+    at Module.load (module.js:573:32)
+    at tryModuleLoad (module.js:513:12)
+    at Function.Module._load (module.js:505:3)`
+
+**a1**、根据错误提示找不到那模块，追踪错误是在webpack-dev-server依赖中抛出的，由于我们升级webpack版本不兼容导致报错，安装最新版本即可，模块依赖问题首先考虑升级新版本
+
+**q2、** `TypeError: compilation.mainTemplate.applyPluginsWaterfall is not a function
+    at /Users/zhongning/learn/adcustomer5/node_modules/html-webpack-plugin/lib/compiler.js:81:51
+    at compile (/Users/zhongning/learn/adcustomer5/node_modules/webpack/lib/Compiler.js:222:11)
+    at hooks.afterCompile.callAsync.err (/Users/zhongning/learn/adcustomer5/node_modules/webpack/lib/Compiler.js:470:14)
+    at AsyncSeriesHook.eval [as callAsync] (eval at create (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/HookCodeFactory.js:24:12), <anonymous>:15:1)
+    at AsyncSeriesHook.lazyCompileHook [as _callAsync] (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/Hook.js:35:21)
+    at compilation.seal.err (/Users/zhongning/learn/adcustomer5/node_modules/webpack/lib/Compiler.js:467:30)
+    at AsyncSeriesHook.eval [as callAsync] (eval at create (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/HookCodeFactory.js:24:12), <anonymous>:6:1)
+    at AsyncSeriesHook.lazyCompileHook [as _callAsync] (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/Hook.js:35:21)
+    at hooks.optimizeAssets.callAsync.err (/Users/zhongning/learn/adcustomer5/node_modules/webpack/lib/Compilation.js:957:35)
+    at AsyncSeriesHook.eval [as callAsync] (eval at create (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/HookCodeFactory.js:24:12), <anonymous>:6:1)
+    at AsyncSeriesHook.lazyCompileHook [as _callAsync] (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/Hook.js:35:21)
+    at hooks.optimizeChunkAssets.callAsync.err (/Users/zhongning/learn/adcustomer5/node_modules/webpack/lib/Compilation.js:948:32)
+    at _err0 (eval at create (/Users/zhongning/learn/adcustomer5/node_modules/tapable/lib/HookCodeFactory.js:24:12), <anonymous>:11:1)
+    at /Users/zhongning/learn/adcustomer5/node_modules/uglifyjs-webpack-plugin/dist/index.js:262:11
+    at _class.runTasks (/Users/zhongning/learn/adcustomer5/node_modules/uglifyjs-webpack-plugin/dist/uglify/index.js:63:9)
+    at UglifyJsPlugin.optimizeFn (/Users/zhongning/learn/adcustomer5/node_modules/uglifyjs-webpack-plugin/dist/index.js:182:16)`
+
+## a2、
 
     
 
