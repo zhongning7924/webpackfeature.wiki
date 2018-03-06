@@ -109,11 +109,25 @@
     at _class.runTasks (/Users/zhongning/learn/adcustomer5/node_modules/uglifyjs-webpack-plugin/dist/uglify/index.js:63:9)
     at UglifyJsPlugin.optimizeFn (/Users/zhongning/learn/adcustomer5/node_modules/uglifyjs-webpack-plugin/dist/index.js:182:16)`
 
-## a2、
+**a2、** 问题原因[点击查看](https://github.com/jantimon/html-webpack-plugin/issues/841)，我们可以通过安装最新版本依赖解决
+    yarn add webpack-contrib/html-webpack-plugin -D
 
-    
+**q3** `ERROR in ./src/index.js
+Module build failed: TypeError: Cannot read property 'babel' of undefined
+    at Object.module.exports (/Users/zhongning/learn/adcustomer5/node_modules/babel-loader/lib/index.js:103:36)
+ @ multi (webpack)-dev-server/client?http://0.0.0.0:8899 webpack/hot/dev-server ./src/index.js`
+**a3、** 升级babel-loader版本
 
-    
+## 三、 性能对比
+
+开发模式下3.x. 12s
+
+开发模式下 4.x 控制台打印22s 观察13s
+
+生产模式下 3.x 稳定在28s 
+
+生产模式下4.x 初次构建42s 以后稳定在16s
+
      
 
 
